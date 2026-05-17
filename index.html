@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>300 промптов для заработка с ИИ</title>
+<meta name="description" content="Готовые промпты для ChatGPT и Claude на русском. Бизнес, маркетинг, фриланс, автоматизация. Скопировал — вставил — получил результат.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080808;
+  --bg2:#111;
+  --bg3:#181818;
+  --border:#222;
+  --accent:#c8ff3e;
+  --accent2:#ff6b35;
+  --white:#f0ede6;
+  --muted:#666;
+  --muted2:#444;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Manrope',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+
+/* ── NOISE OVERLAY ── */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.4}
+
+.container{max-width:900px;margin:0 auto;padding:0 24px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid transparent;transition:all .3s}
+nav.scrolled{background:rgba(8,8,8,.95);border-bottom-color:var(--border);backdrop-filter:blur(12px)}
+.nav-logo{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.05em}
+.nav-cta{background:var(--accent);color:var(--bg);font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;padding:10px 20px;border-radius:2px;text-decoration:none;letter-spacing:.04em;transition:opacity .2s}
+.nav-cta:hover{opacity:.85}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.3;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black,transparent)}
+.hero-glow{position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(200,255,62,.08) 0%,transparent 70%);pointer-events:none}
+
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(200,255,62,.08);border:1px solid rgba(200,255,62,.2);padding:6px 14px;border-radius:100px;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:32px}
+.hero-eyebrow::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+
+.hero h1{font-family:'Unbounded',sans-serif;font-size:clamp(42px,7vw,88px);font-weight:900;line-height:.95;letter-spacing:-.04em;margin-bottom:28px}
+.hero h1 .line2{color:var(--accent);display:block}
+.hero h1 .line3{color:var(--muted2);font-size:.55em;display:block;margin-top:8px;letter-spacing:-.01em}
+
+.hero-desc{font-size:17px;color:#888;max-width:520px;margin-bottom:44px;line-height:1.75}
+
+.hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:60px}
+.btn-main{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--bg);font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;padding:18px 32px;border-radius:2px;text-decoration:none;letter-spacing:.03em;transition:all .2s;position:relative;overflow:hidden}
+.btn-main::after{content:'';position:absolute;inset:0;background:white;opacity:0;transition:opacity .2s}
+.btn-main:hover::after{opacity:.1}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(200,255,62,.2)}
+.price-display{display:flex;flex-direction:column}
+.price-main{font-family:'Unbounded',sans-serif;font-size:24px;font-weight:900;color:var(--white)}
+.price-old{font-size:13px;color:var(--muted);text-decoration:line-through}
+
+.hero-trust{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.trust-icon{color:var(--accent);font-size:16px}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);margin:0 0 80px}
+.stat-cell{padding:32px 24px;text-align:center;border-right:1px solid var(--border)}
+.stat-cell:last-child{border-right:none}
+.stat-num{font-family:'Unbounded',sans-serif;font-size:44px;font-weight:900;color:var(--accent);display:block;line-height:1}
+.stat-label{font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.04em;text-transform:uppercase}
+
+/* ── SECTION LABELS ── */
+.section-label{font-family:'Unbounded',sans-serif;font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:'Unbounded',sans-serif;font-size:clamp(24px,3.5vw,42px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
+.section-title span{color:var(--accent)}
+
+/* ── CATEGORIES ── */
+.section{padding:80px 0;border-top:1px solid var(--border)}
+.cats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-top:40px}
+.cat-card{background:var(--bg);padding:24px;transition:background .2s;cursor:default}
+.cat-card:hover{background:var(--bg3)}
+.cat-icon{font-size:28px;margin-bottom:12px;display:block}
+.cat-name{font-family:'Unbounded',sans-serif;font-size:12px;font-weight:700;margin-bottom:6px;letter-spacing:.01em}
+.cat-count{font-size:12px;color:var(--muted)}
+
+/* ── EXAMPLES ── */
+.examples-list{display:flex;flex-direction:column;gap:2px;margin-top:40px}
+.example{background:var(--bg2);border-left:2px solid var(--accent);padding:20px 24px;transition:border-color .2s}
+.example:hover{border-left-color:var(--accent2)}
+.ex-tag{font-size:10px;font-weight:700;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.ex-text{font-size:13px;color:#999;line-height:1.7;font-style:italic}
+
+/* ── FOR WHOM ── */
+.who-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:40px}
+.who-card{background:var(--bg2);border:1px solid var(--border);padding:20px;border-radius:2px;transition:border-color .2s}
+.who-card:hover{border-color:var(--muted2)}
+.who-emoji{font-size:24px;margin-bottom:10px;display:block}
+.who-name{font-size:14px;font-weight:700;margin-bottom:4px}
+.who-desc{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ── COMPARE ── */
+.compare{margin-top:40px;border:1px solid var(--border);overflow:hidden}
+.compare-head{display:grid;grid-template-columns:1fr 140px 140px;background:var(--bg2)}
+.compare-row{display:grid;grid-template-columns:1fr 140px 140px;border-top:1px solid var(--border)}
+.compare-row:hover{background:var(--bg3)}
+.ch,.cr{padding:14px 20px;font-size:13px}
+.compare-head .ch{font-size:11px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;font-family:'Unbounded',sans-serif}
+.compare-head .ch:not(:first-child){text-align:center}
+.cr:not(:first-child){text-align:center}
+.cr:first-child{color:#888}
+.yes{color:var(--accent);font-size:18px}
+.no{color:var(--muted2);font-size:18px}
+.yes-text{color:var(--accent);font-size:12px;font-weight:600}
+.no-text{color:var(--muted2);font-size:12px}
+
+/* ── BUY BLOCK ── */
+.buy-block{background:var(--bg2);border:1px solid var(--border);padding:64px 48px;text-align:center;position:relative;overflow:hidden;margin:80px 0}
+.buy-block::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(200,255,62,.06) 0%,transparent 70%);pointer-events:none}
+.buy-title{font-family:'Unbounded',sans-serif;font-size:clamp(24px,4vw,48px);font-weight:900;line-height:1.1;letter-spacing:-.03em;margin-bottom:12px}
+.buy-sub{color:#666;margin-bottom:40px;font-size:15px}
+.buy-price{font-family:'Unbounded',sans-serif;font-size:52px;font-weight:900;color:var(--accent);margin-bottom:8px;line-height:1}
+.buy-price-old{font-size:16px;color:var(--muted);text-decoration:line-through;margin-bottom:32px}
+.buy-delivery{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--muted);margin-top:20px}
+.buy-delivery span{color:var(--accent)}
+
+/* ── FAQ ── */
+.faq-list{margin-top:40px;border:1px solid var(--border)}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-item:last-child{border-bottom:none}
+.faq-q{padding:20px 24px;font-size:14px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;transition:color .2s}
+.faq-q:hover{color:var(--accent)}
+.faq-a{padding:0 24px;font-size:14px;color:#888;max-height:0;overflow:hidden;transition:all .3s;line-height:1.7}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:20px}
+.faq-arrow{transition:transform .3s;color:var(--muted);font-size:12px}
+.faq-item.open .faq-arrow{transform:rotate(180deg);color:var(--accent)}
+
+/* ── FOOTER ── */
+footer{padding:40px 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-logo{font-family:'Unbounded',sans-serif;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--white)}
+
+/* ── ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:640px){
+  .stats-row{grid-template-columns:1fr}
+  .stat-cell{border-right:none;border-bottom:1px solid var(--border)}
+  .stat-cell:last-child{border-bottom:none}
+  .compare-head,.compare-row{grid-template-columns:1fr 90px 90px}
+  .ch,.cr{padding:10px 12px;font-size:12px}
+  .buy-block{padding:40px 20px}
+  footer{justify-content:center;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo">ПРОМПТЫ.РФ</div>
+  <a href="#buy" class="nav-cta">КУПИТЬ 990 ₽</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-eyebrow">🔥 Дефицит на русском рынке</div>
+    <h1>
+      300
+      <span class="line2">ПРОМПТОВ</span>
+      <span class="line3">для заработка с ИИ</span>
+    </h1>
+    <p class="hero-desc">Готовые запросы для ChatGPT и Claude на русском языке. Бизнес, маркетинг, фриланс, автоматизация. Скопировал — вставил — получил результат.</p>
+    <div class="hero-actions">
+      <a href="#buy" class="btn-main">
+        Получить сборник
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+      <div class="price-display">
+        <span class="price-main">990 ₽</span>
+        <span class="price-old">2 900 ₽</span>
+      </div>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><span class="trust-icon">⚡</span> PDF мгновенно</div>
+      <div class="trust-item"><span class="trust-icon">🔒</span> Безопасная оплата</div>
+      <div class="trust-item"><span class="trust-icon">🇷🇺</span> На русском языке</div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="stats-row reveal">
+    <div class="stat-cell"><span class="stat-num">300+</span><div class="stat-label">готовых промптов</div></div>
+    <div class="stat-cell"><span class="stat-num">9</span><div class="stat-label">категорий задач</div></div>
+    <div class="stat-cell"><span class="stat-num">PDF</span><div class="stat-label">мгновенно на почту</div></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Что внутри</div>
+      <h2 class="section-title">Промпты, которые<br><span>реально работают</span></h2>
+      <p style="color:#666;max-width:500px;font-size:15px">Каждый промпт написан и протестирован на русском. Копируешь → вставляешь → получаешь результат.</p>
+    </div>
+    <div class="cats-grid reveal">
+      <div class="cat-card"><span class="cat-icon">💼</span><div class="cat-name">Бизнес и продажи</div><div class="cat-count">12 промптов</div></div>
+      <div class="cat-card"><span class="cat-icon">📢</span><div class="cat-name">Маркетинг и SMM</div><div class="cat-count">12 промптов</div></div>
+      <div class="cat-card"><span class="cat-icon">✍️</span><div class="cat-name">Тексты и копирайтинг</div><div class="cat-count">12 промптов</div></div>
+      <div class="cat-card"><span class="cat-icon">💰</span><div class="cat-name">Заработок и фриланс</div><div class="cat-count">12 промптов</div></div>
+      <div class="cat-card"><span class="cat-icon">👥</span><div class="cat-name">HR и найм</div><div class="cat-count">7 промптов</div></div>
+      <div class="cat-card"><span class="cat-icon">📊</span><div class="cat-name">Аналитика и данные</div><div class="cat-count">7 промптов</div></div>
+      <div class="cat-card"><span class="cat-icon">🛠️</span><div class="cat-name">Автоматизация и ИИ</div><div class="cat-count">8 промптов</div></div>
+      <div class="cat-card"><span class="cat-icon">⚖️</span><div class="cat-name">Юридические задачи</div><div class="cat-count">5 промптов</div></div>
+      <div class="cat-card"><span class="cat-icon">🎓</span><div class="cat-name">Обучение и рост</div><div class="cat-count">8 промптов</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMPLES -->
+<section class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Примеры</div>
+      <h2 class="section-title">Вот как это <span>выглядит</span></h2>
+    </div>
+    <div class="examples-list reveal">
+      <div class="example">
+        <div class="ex-tag">Маркетинг</div>
+        <div class="ex-text">«Ты опытный маркетолог. Напиши 5 вариантов рекламного заголовка для [продукт] с целевой аудиторией [аудитория]. Каждый — не более 10 слов. Используй принцип выгоды, боли, любопытства...»</div>
+      </div>
+      <div class="example">
+        <div class="ex-tag">Продажи</div>
+        <div class="ex-text">«Ты менеджер по продажам с 15-летним опытом. Клиент сказал: [возражение]. Напиши 3 варианта ответа, которые снимают возражение мягко, без давления...»</div>
+      </div>
+      <div class="example">
+        <div class="ex-tag">Фриланс</div>
+        <div class="ex-text">«Напиши продающее коммерческое предложение для клиента в сфере [ниша]. Мои компетенции: [список]. Тон — уверенный, конкретный, без воды...»</div>
+      </div>
+      <div class="example">
+        <div class="ex-tag">Автоматизация</div>
+        <div class="ex-text">«Напиши системный промпт для ИИ-ассистента с ролью менеджера поддержки. Включи: тон общения, что делать и чего не делать, формат ответов, примеры...»</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Для кого</div>
+      <h2 class="section-title"><span>Тебе подойдёт</span>, если ты...</h2>
+    </div>
+    <div class="who-grid reveal">
+      <div class="who-card"><span class="who-emoji">🏢</span><div class="who-name">Предприниматель</div><div class="who-desc">Автоматизируй рутину и масштабируй бизнес</div></div>
+      <div class="who-card"><span class="who-emoji">💻</span><div class="who-name">Фрилансер</div><div class="who-desc">Работай в 3× быстрее, бери больше заказов</div></div>
+      <div class="who-card"><span class="who-emoji">📣</span><div class="who-name">Маркетолог</div><div class="who-desc">Генерируй контент и идеи за минуты</div></div>
+      <div class="who-card"><span class="who-emoji">🎯</span><div class="who-name">Менеджер</div><div class="who-desc">Пиши письма и отчёты в 5× быстрее</div></div>
+      <div class="who-card"><span class="who-emoji">🚀</span><div class="who-name">Стартапер</div><div class="who-desc">Закрывай задачи без найма команды</div></div>
+      <div class="who-card"><span class="who-emoji">✍️</span><div class="who-name">Копирайтер</div><div class="who-desc">Пиши быстрее, сдавай больше проектов</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Сравнение</div>
+      <h2 class="section-title">Почему не <span>гуглить</span> бесплатно?</h2>
+    </div>
+    <div class="compare reveal">
+      <div class="compare-head">
+        <div class="ch">Параметр</div>
+        <div class="ch">Этот сборник</div>
+        <div class="ch">Бесплатно</div>
+      </div>
+      <div class="compare-row"><div class="cr">На русском языке</div><div class="cr"><span class="yes">✓</span></div><div class="cr"><span class="no">✗</span></div></div>
+      <div class="compare-row"><div class="cr">Протестированы в 2026</div><div class="cr"><span class="yes">✓</span></div><div class="cr"><span class="no">✗</span></div></div>
+      <div class="compare-row"><div class="cr">Структурированы по задачам</div><div class="cr"><span class="yes">✓</span></div><div class="cr"><span class="no">✗</span></div></div>
+      <div class="compare-row"><div class="cr">Работают сразу без правок</div><div class="cr"><span class="yes">✓</span></div><div class="cr"><span class="no">✗</span></div></div>
+      <div class="compare-row"><div class="cr">Экономия времени</div><div class="cr"><span class="yes-text">Часы → минуты</span></div><div class="cr"><span class="no-text">Дни поиска</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUY -->
+<div class="container">
+  <div class="buy-block reveal" id="buy">
+    <div class="buy-title">Забери сборник<br>прямо сейчас</div>
+    <div class="buy-sub">Оплата картой или СБП — PDF придёт автоматически</div>
+    <div class="buy-price">990 ₽</div>
+    <div class="buy-price-old">обычная цена 2 900 ₽</div>
+    <a href="https://t.me/salebot" class="btn-main" style="display:inline-flex;font-size:15px;padding:20px 48px">
+      Купить сейчас →
+    </a>
+    <div class="buy-delivery">
+      <span>⚡</span> Мгновенная доставка &nbsp;·&nbsp;
+      <span>🔒</span> Безопасная оплата &nbsp;·&nbsp;
+      <span>📨</span> PDF на почту
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Вопросы</div>
+      <h2 class="section-title"><span>Часто спрашивают</span></h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Для каких ИИ подходят промпты? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Промпты написаны универсально и работают с ChatGPT (3.5, 4, 4o), Claude, Gemini и любым другим современным ИИ-ассистентом.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Нужен ли опыт работы с ИИ? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Нет. Промпты сделаны по принципу «скопировал — вставил — получил». Нужно только уметь открыть ChatGPT или Claude.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Как получу файл? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">После оплаты PDF придёт автоматически — прямо в Telegram или на email. Обычно это занимает меньше минуты.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Можно ли вернуть деньги? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Если первые 10 промптов не дали ценности — напиши нам. Разберёмся и вернём. Работаем на доверии.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Это один раз или подписка? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Разовая оплата. Платишь один раз — файл твой навсегда.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;width:100%">
+    <div class="footer-logo">ПРОМПТЫ · 2026</div>
+    <div class="footer-links">
+      <a href="#buy">Купить</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',scrollY>40)
+})
+
+// Reveal on scroll
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}})
+},{threshold:.1})
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el))
+
+// FAQ
+function toggleFaq(el){
+  el.closest('.faq-item').classList.toggle('open')
+}
+</script>
+</body>
+</html>
